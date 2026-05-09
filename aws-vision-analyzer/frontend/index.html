@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Vision Analyzer | Análisis Inteligente de Imágenes</title>
+    <!-- Google Fonts: Outfit for modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <!-- Control de Tema -->
+        <div class="theme-switch-wrapper">
+            <button id="theme-toggle" class="btn-icon theme-btn" title="Cambiar Tema">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+
+        <header class="header">
+            <div class="logo-container">
+                <i class="fa-brands fa-aws aws-icon"></i>
+                <h1>Vision <span>Analyzer</span></h1>
+            </div>
+            <p class="subtitle">Sube una imagen y deja que la Inteligencia Artificial descubra qué hay en ella.</p>
+        </header>
+
+        <div class="app-card glass-effect">
+            <div class="upload-section" id="drop-zone">
+                <input type="file" id="file-input" accept="image/png, image/jpeg" hidden>
+                <div class="upload-content">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <h3>Arrastra tu imagen aquí</h3>
+                    <p>o</p>
+                    <button class="btn-primary" id="browse-btn">Explorar Archivos</button>
+                    <span class="file-hint">Soporta JPG, PNG (Max 5MB)</span>
+                </div>
+                <!-- Previsualización de la imagen oculta por defecto -->
+                <div class="preview-container hidden" id="preview-container" style="position: relative;">
+                    <img id="image-preview" src="" alt="Previsualización" style="display: block; max-width: 100%; border-radius: 12px;">
+                    <div id="bounding-boxes-container"></div>
+                    <button class="btn-icon" id="remove-img-btn" title="Quitar imagen"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <!-- Botón de acción principal -->
+            <div class="action-section">
+                <button class="btn-analyze" id="analyze-btn" disabled>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Analizar con IA
+                </button>
+            </div>
+
+            <!-- Zona de carga (Loader) -->
+            <div class="loader-container hidden" id="loader">
+                <div class="spinner"></div>
+                <p>AWS Lambda y Rekognition analizando los píxeles...</p>
+            </div>
+
+            <!-- Resultados -->
+            <div class="results-section hidden" id="results-section">
+                <div class="results-header">
+                    <h2><i class="fa-solid fa-tags"></i> Etiquetas Detectadas</h2>
+                    <span id="results-stats" class="stats-badge">0 etiquetas (Promedio: 0%)</span>
+                </div>
+                
+                <div class="tags-grid" id="tags-container">
+                    <!-- Las tarjetas se insertan aquí vía JavaScript -->
+                </div>
+
+                <!-- Botones de Acción Profesional -->
+                <div class="results-actions">
+                    <button class="btn-secondary" id="copy-btn">
+                        <i class="fa-regular fa-copy"></i> Copiar
+                    </button>
+                    <button class="btn-secondary" id="download-btn">
+                        <i class="fa-solid fa-download"></i> Descargar JSON
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial Local (Nuevo) -->
+        <div class="history-section hidden" id="history-section">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Análisis Recientes</h3>
+            <div class="history-grid" id="history-container">
+                <!-- Tarjetas de historial -->
+            </div>
+            <button class="btn-text" id="clear-history-btn">Limpiar Historial</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Arquitectura Serverless ⚡ Desarrollado para AWS Academy</p>
+    </footer>
+
+    <!-- Archivo JS -->
+    <script src="app.js"></script>
+</body>
+</html>

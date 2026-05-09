@@ -1,0 +1,5 @@
+# AWS Lambda ya incluye boto3 por defecto en su entorno de ejecución (Runtime).
+# Este archivo requirements.txt se incluye como buena práctica profesional 
+# para documentar las dependencias del proyecto o en caso de querer ejecutarlo en un entorno local diferente.
+
+boto3==1.34.0
